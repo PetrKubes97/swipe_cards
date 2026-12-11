@@ -181,6 +181,8 @@ class _DraggableCardState extends State<DraggableCard>
 
   void _slideLeft() async {
     await Future.delayed(Duration(milliseconds: 250)).then((_) {
+      // The card can be removed while waiting (e.g. on fast swipes); its context is gone then.
+      if (!mounted) return;
       final screenWidth = context.size!.width;
       dragStart = _chooseRandomDragStart();
       slideOutTween = Tween(
@@ -191,6 +193,8 @@ class _DraggableCardState extends State<DraggableCard>
 
   void _slideRight() async {
     await Future.delayed(Duration(milliseconds: 250)).then((_) {
+      // The card can be removed while waiting (e.g. on fast swipes); its context is gone then.
+      if (!mounted) return;
       final screenWidth = context.size!.width;
       dragStart = _chooseRandomDragStart();
       slideOutTween = Tween(
@@ -201,6 +205,8 @@ class _DraggableCardState extends State<DraggableCard>
 
   void _slideUp() async {
     await Future.delayed(Duration(milliseconds: 250)).then((_) {
+      // The card can be removed while waiting (e.g. on fast swipes); its context is gone then.
+      if (!mounted) return;
       final screenHeight = context.size!.height;
       dragStart = _chooseRandomDragStart();
       slideOutTween = Tween(
